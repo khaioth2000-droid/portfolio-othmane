@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Centre Parole · CRM anti-décrochage</title>
+<style>
+:root{--bg:#FAFAF8;--card:#fff;--tx:#1c1c1a;--mu:#6b6b66;--bd:#e7e6e1;--g:#2E9E6B;--o:#F59E0B;--r:#DC2626;--sh:0 2px 10px rgba(0,0,0,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1f1f1d;--tx:#f1f1ee;--mu:#9a9a94;--bd:#33332f;--sh:none}}
+:root[data-theme="dark"]{--bg:#141413;--card:#1f1f1d;--tx:#f1f1ee;--mu:#9a9a94;--bd:#33332f;--sh:none}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header b{font-size:18px;margin-right:auto}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button,.btn{font:600 15px inherit;font-family:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}
+nav button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h2{margin:0 0 4px;font-size:22px}.mu{color:var(--mu);font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh);padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.st{text-align:center;border-width:2px;touch-action:pan-y;transition:.2s}
+.st.P{border-color:var(--g);background:color-mix(in srgb,var(--g) 9%,var(--card))}
+.st.A{border-color:var(--r);background:color-mix(in srgb,var(--r) 9%,var(--card))}
+.av{width:84px;height:84px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font:700 28px inherit;color:#fff}
+.av.s{width:40px;height:40px;font-size:15px;margin:0}
+.row{display:flex;gap:8px;margin-top:12px}.row button{flex:1;min-height:56px;border-radius:14px;border:2px solid;font:600 18px inherit;cursor:pointer;background:transparent}
+.bp{color:var(--g);border-color:var(--g)}.ba{color:var(--r);border-color:var(--r)}
+.P .bp{background:var(--g);color:#fff}.A .ba{background:var(--r);color:#fff}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;transition:.3s}
+.timer{display:flex;gap:16px;align-items:center;margin-top:12px}.timer b{font-size:28px;font-variant-numeric:tabular-nums}
+.kan{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px;align-items:start}
+.col{background:color-mix(in srgb,var(--bd) 35%,transparent);border-radius:18px;padding:12px;min-height:200px}
+.col h3{margin:4px 6px 10px;font-size:15px}.col .card{margin-bottom:10px;cursor:pointer}
+.pill{display:inline-block;font:600 12px inherit;padding:2px 9px;border-radius:99px;color:#fff}
+.tel{font:700 20px inherit;display:block;margin:8px 0}
+.act{width:100%;margin-top:8px;font-weight:600;color:#fff;border:0}
+.tl{border-left:2px solid var(--bd);margin:12px 0 0 8px;padding-left:18px}.tl div{position:relative;margin-bottom:14px}
+.tl div:before{content:"";position:absolute;left:-25px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--c,var(--bd))}
+.two{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.kpis b{font-size:36px;display:block}
+.hb{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}.hb span{width:110px}.hb .bar{flex:1;height:14px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:9;padding:16px}
+.modal .card{max-width:480px;width:100%}
+textarea,select{width:100%;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:8px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:12px;display:none;z-index:10;max-width:90%}
+.col{max-height:78vh;overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd);white-space:nowrap}.tw{overflow-x:auto}tr.cl{cursor:pointer}.mono{font-family:ui-monospace,monospace;letter-spacing:1px}.hi{background:color-mix(in srgb,var(--r) 10%,transparent)}</style></head><body>
+<header><b>🗣️ Centre Parole</b>
+<nav id="nav"></nav></header>
+<main id="app"></main><div id="toast"></div>
+<script>
+// ===== SIMULATION : 4 semaines (07/09 → 02/10/2026), 4 groupes × 12 élèves, 12 séances par groupe =====
+let seed=2026;const R=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const COL=['#6366f1','#0ea5e9','#d946ef','#14b8a6','#f97316','#64748b'];
+const G=[{n:'Anglais A2 · Matin',p:'Mme Berrada',v:.8,h:'09:00 – 10:30'},{n:'Anglais B1 · Soir',p:'M. Alaoui',v:.97,h:'18:30 – 20:00'},{n:'Espagnol A1 · Soir',p:'M. Tazi',v:.68,h:'18:30 – 20:00'},{n:'Français B2 · Matin',p:'Mme Chraibi',v:.9,h:'09:00 – 10:30'}];
+const FN='Yasmine Omar Salma Karim Nadia Hamza Imane Youssef Sara Mehdi Aya Anas Lina Reda Meryem Ayoub Hajar Amine Kenza Ilyas Zineb Bilal Rania Adam'.split(' ');
+const LN='Benali Idrissi Chraibi Rahmouni Lahlou Tazi Alaoui Berrada Fassi Bennani Amrani Kettani'.split(' ');
+const MO=['Maladie','Emploi du temps','Niveau trop difficile','Insatisfaction','Financier'],MW=[.2,.32,.2,.16,.12];
+const mot=()=>{let r=R(),c=0;for(let i=0;i<5;i++){c+=MW[i];if(r<c)return MO[i]}return MO[1]};
+const D=i=>{const d=new Date(2026,8,7+Math.floor(i/3)*7+[0,2,4][i%3]);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')};
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const S=[],SE=[],B={'WhatsApp':{n:0,r:0},'Appel':{n:0,r:0},'Les deux':{n:0,r:0}};const C={wa:{n:0,r:0},tel:{n:0,r:0}};let relap=0,backs=0,ncon={wa:0,tel:0};
+for(let i=0;i<48;i++){const g=Math.floor(i/12),r=R(),o=r<(g==0?.25:.12)?'L':r<.4?'F':'O';
+ S.push({id:i,g,n:FN[i%24]+' '+LN[(i*7+(i>23?5:0))%12],ph:'06 '+[1,2,3,4].map(()=>10+Math.floor(R()*90)).join(' '),cp:R()<.7?'WhatsApp':'Appel',o,t:o,sl:3+Math.floor(R()*5),h:'',k:0,c:0,log:[],via:''})}
+for(let i=0;i<12;i++){G.forEach((q,g)=>SE.push({g,i,ok:R()<q.v}));
+ S.forEach(s=>{if(s.out){s.h+='-';return}
+  let ab;if(s.ret){ab=R()>.95;s.ret=0;s.t='O'}else ab=R()<(s.k>0?(s.t=='L'?.93:s.t=='F'?.75:.5):s.t=='O'?.07:s.t=='F'?.25:i>=s.sl?.85:.08);
+  if(ab){s.h+='A';s.k++;if(s.bi!=null&&i-s.bi<=2&&!s.rl){s.rl=1;relap++}
+   if(s.k==2&&s.via=='WhatsApp')C.wa.n++;if(s.k==1){if(R()<.93){s.log.push({i,t:'wa',txt:'WhatsApp automatisé J+0 · résumé du cours et invitation'});s.c=1;s.via='WhatsApp';s.ret=R()<(s.t=='L'?.15:.3);ncon.wa++}else s.log.push({i,t:'note',txt:'Message non envoyé (hors délai)'})}
+   else if(s.k==2){s.m=mot();s.log.push({i,t:'tel',txt:'Appel scolarité J+2 · motif : '+s.m});s.c=1;s.via=s.via?'Les deux':'Appel';s.ret=R()<(s.t=='L'?.25:.4);ncon.tel++}
+   else{if(s.via)C.tel.n++;const st=s.m=='Insatisfaction'?(i>=10?'En attente':R()<.6?"Gel d'inscription":'Remboursement partiel'):null;
+    B[s.via||'Appel'].n++;s.out=1;if(st){s.arb=st;s.log.push({i,t:'arb',txt:'Arbitrage (cas critique) : '+st})}else s.log.push({i,t:'lost',txt:'Abandon confirmé'})}
+  }else{s.h+='P';if(s.k>0&&s.c){B[s.via].n++;B[s.via].r++;backs++;if(s.k==1){C.wa.n++;C.wa.r++}else if(s.k==2){C.tel.n++;C.tel.r++}s.bi=i;s.back=i;s.log.push({i,t:'ok',txt:'Revenu en cours après relance ('+s.via+')'})}s.k=0;s.c=0}
+ })}
+const N=48,lost=S.filter(s=>s.out).length,saved=S.filter(s=>s.o=='L'&&!s.out).length,cost=(ncon.wa*.5+ncon.tel*15)/N;
+const grp=G.map((q,g)=>{const s=S.filter(x=>x.g==g),x=SE.filter(e=>e.g==g),hh=s.map(z=>z.h).join('');return{n:q.n,p:q.p,pres:pct((hh.match(/P/g)||[]).length,(hh.match(/[PA]/g)||[]).length),lost:s.filter(z=>z.out).length,back:s.filter(z=>z.back!=null).length,sv:pct(x.filter(e=>e.ok).length,x.length)}});
+const prio=grp.reduce((a,b)=>b.lost>a.lost?b:a);
+// ===== APPLICATION =====
+let V='prof',cur=0,marks={},left=300,validated=false,modal=null,pgI=1,gf=-1;
+const ini=n=>n.split(' ').map(x=>x[0]).join(''),av=(s,c='')=>`<div class="av ${c}" style="background:${COL[s.id%6]}">${ini(s.n)}</div>`;
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t.k);t.k=setTimeout(()=>t.style.display='none',2800)};
+function AL(){const o={n1:[],n2:[],ar:[],ok:[]};S.forEach(s=>{const m=marks[s.id];if(s.arb){o.ar.push(s);return}if(s.out)return;
+ const ec=m=='A'?s.k+1:m=='P'?0:s.k;
+ if(m=='P'&&s.k>0&&s.c)o.ok.push(s);else if(ec>=2)o.n2.push(s);else if(ec==1)o.n1.push(s);else if(!m&&s.back>=8)o.ok.push(s)});return o}
+cur=(AL().n2[0]||S[0]).id;
+function mark(id,st){if(validated)return toast('Appel validé : registre verrouillé');const s=S[id];
+ if(marks[id]==st)delete marks[id];else{marks[id]=st;toast(st=='A'?(s.k>=1?'🔴 Alerte niveau 2 envoyée à l\'administration':'🟠 Alerte niveau 1 envoyée à l\'administration'):s.k>0&&s.c?'🟢 Élève réengagé':'✓ Présent')}render()}
+function prof(){const q=G[pgI],L=S.filter(s=>s.g==pgI&&!s.out),n=L.filter(s=>marks[s.id]).length,m=Math.floor(left/60),sec=String(left%60).padStart(2,'0'),col=left>60?'--g':left>0?'--o':'--r';
+ return `<select onchange="pgI=+this.value;left=300;validated=false;render()">${G.map((x,i)=>`<option value="${i}" ${i==pgI?'selected':''}>${x.n} · ${x.p}</option>`).join('')}</select>
+ <h2 style="margin-top:12px">${q.n}</h2><div class="mu">Séance 13 · lundi 05/10 · ${q.h} · ${q.p} · ● En ligne</div>
+ <div class="card timer"><b style="color:var(${col})">⏱ ${left>0?m+':'+sec:'Appel en retard'}</b><div style="flex:1"><div class="bar"><i style="width:${left/3}%;background:var(${col})"></i></div><div class="mu">${L.length} élèves · ${n} marqués · ${L.length-n} restants</div></div>
+ <button class="btn" onclick="S.filter(s=>s.g==pgI&&!s.out).forEach(s=>{if(!marks[s.id])marks[s.id]='P'});render()">✓ Tout présent</button></div>
+ <div class="grid">${L.map(s=>{const k=marks[s.id]||'';return `<div class="card st ${k}" data-id="${s.id}">${av(s)}<b>${s.n.split(' ')[0]}</b><div class="mu">${k=='A'?'Absent · alerte envoyée':k=='P'?'Présent ✓':s.k>0?'⚠ '+s.k+' abs. récente'+(s.k>1?'s':''):'&nbsp;'}</div>
+ <div class="row"><button class="bp" onclick="mark(${s.id},'P')">✓ Présent</button><button class="ba" onclick="mark(${s.id},'A')">✕ Absent</button></div></div>`}).join('')}</div>
+ <p class="mu">Glissez une carte à droite (présent) ou à gauche (absent). Les élèves ayant déjà quitté le cours n'apparaissent plus.</p>
+ <button class="btn act" style="background:${n==L.length&&!validated?'var(--g)':'var(--mu)'}" onclick="validate()">${validated?'Appel validé ✓':'Valider l\'appel ('+n+'/'+L.length+')'}</button>`}
+function validate(){const L=S.filter(s=>s.g==pgI&&!s.out);if(L.some(s=>!marks[s.id]))return toast('Il reste des élèves à marquer');validated=true;toast('Appel validé en '+(300-left)+' s');render()}
+function card(s,k){const m=marks[s.id],la=s.h.lastIndexOf('A'),lg=s.log[s.log.length-1];
+ let b=`<div class="card" onclick="cur=${s.id};V='fiche';render()"><div style="display:flex;gap:10px;align-items:center">${av(s,'s')}<div><b>${s.n}</b><div class="mu">${G[s.g].n}</div></div></div>`;
+ if(k=='n1')b+=`<div class="mu" style="margin-top:8px">${m=='A'?"Absent aujourd'hui":'Absent le '+D(la)} · ${G[s.g].p}</div>${s.c?'<span class="pill" style="background:var(--g)">WhatsApp envoyé ✓</span>':`<button class="btn act" style="background:var(--o)" onclick="event.stopPropagation();wa(${s.id})">💬 Déclencher scénario WhatsApp</button>`}`;
+ if(k=='n2')b+=`<div class="mu" style="margin-top:8px">${s.k+(m=='A'?1:0)} absences consécutives · canal préféré : ${s.cp}</div><a class="tel" style="color:var(--r)" href="tel:${s.ph.replace(/ /g,'')}" onclick="event.stopPropagation()">📞 ${s.ph}</a>${lg?`<div class="mu">Dernier contact : ${D(lg.i)} · ${lg.txt.slice(0,40)}…</div>`:''}<button class="btn act" style="background:var(--r)" onclick="event.stopPropagation();call(${s.id})">📋 Ouvrir fiche d'appel</button>`;
+ if(k=='ar')b+=`<div class="mu" style="margin-top:8px">Motif : ${s.m}</div>${s.arb=='En attente'?`<button class="btn act" style="background:var(--o)" onclick="event.stopPropagation();arbit(${s.id},'Gel d\\'inscription')">❄ Geler l'inscription</button><button class="btn act" style="background:var(--r)" onclick="event.stopPropagation();arbit(${s.id},'Remboursement partiel')">💶 Remboursement partiel</button>`:`<span class="pill" style="background:var(--mu)">${s.arb}</span>`}`;
+ if(k=='ok')b+=`<div class="mu" style="margin-top:8px">Via : ${s.via||'—'}</div><span class="pill" style="background:var(--g)">✓ De retour</span>`;
+ return b+'</div>'}
+function admin(){const a=AL(),c=(t,k,l)=>`<div class="col"><h3>${t} · ${a[k].length}</h3>${a[k].map(s=>card(s,k)).join('')||'<p class="mu">Aucun</p>'}</div>`;
+ return `<h2>Tableau de bord des alertes</h2><div class="mu">Séquence du rapport : J+0 WhatsApp · J+2 appel · cas critique : arbitrage. Les marquages du registre professeur arrivent ici en temps réel.</div>
+ <div class="kan">${c('🟠 NIVEAU 1 · 1ʳᵉ absence','n1')}${c('🔴 NIVEAU 2 · décrochage','n2')}${c('⚖ ARBITRAGE · réclamation','ar')}${c('🟢 RÉENGAGÉS','ok')}</div>`}
+const IC={abs:'#DC2626',ok:'#2E9E6B',wa:'#2E9E6B',tel:'#6366f1',note:'#64748b',arb:'#F59E0B',lost:'#DC2626'};
+function fiche(){const s=S[cur],hh=s.h.replace(/-/g,''),tx=pct((hh.match(/P/g)||[]).length,hh.length),m=marks[s.id];
+ const pl=s.h.split('').map(x=>`<span style="color:${x=='P'?'var(--g)':x=='A'?'var(--r)':'var(--mu)'}">${x=='P'?'✓':x=='A'?'✕':'·'}</span>`).join(' ');
+ const ev=[...(m?[{i:12,t:m=='A'?'abs':'ok',txt:m=='A'?'Absent (signalé par le professeur)':'Présent'}]:[]),...[...s.log].reverse()];
+ return `<select onchange="cur=+this.value;render()">${G.map((q,g)=>`<optgroup label="${q.n}">${S.filter(x=>x.g==g).map(x=>`<option value="${x.id}" ${x.id==cur?'selected':''}>${x.n}</option>`).join('')}</optgroup>`).join('')}</select>
+ <div class="two"><div class="card" style="text-align:center">${av(s)}<h2>${s.n}</h2><p style="text-align:left">📞 ${s.ph}<br>✉ ${s.n.split(' ')[0].toLowerCase()}@mail.com<br>Groupe : ${G[s.g].n}<br>Prof référent : ${G[s.g].p}<br>Canal préféré : ${s.cp}<br>Motif d'absence : ${s.m||'—'}<br>Valeur : 450 MAD / mois</p>
+ <div class="mu" style="text-align:left">Assiduité (12 séances) · ${tx} %</div><div class="mono" style="text-align:left;font-size:18px">${pl}</div></div>
+ <div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b style="flex:1">${s.arb?'⚖ Arbitrage : '+s.arb:s.out?'⚫ Abandon':s.k>=2?'🔴 Niveau 2':s.k==1?'🟠 Niveau 1':s.back!=null?'🟢 Réengagé':'🟢 Actif'}</b>
+ <button class="btn" onclick="wa(${s.id})">💬 WhatsApp</button><button class="btn" onclick="call(${s.id})">📞 Appeler</button></div>
+ <h3>Historique CRM</h3><div class="tl">${ev.length?ev.map(e=>`<div style="--c:${IC[e.t]}"><b>${D(e.i)}</b> · ${e.txt}</div>`).join(''):'<span class="mu">Aucune interaction : élève assidu</span>'}</div></div></div>`}
+function data(){const L=S.filter(s=>gf<0||s.g==gf),st=s=>s.arb?'⚖ '+s.arb:s.out?'⚫ Abandon':s.k>=2?'🔴 N2':s.k==1?'🟠 N1':s.back!=null?'🟢 Réengagé':'🟢 Actif';
+ return `<h2>Données simulées · 4 semaines</h2><div class="mu">48 apprenants · 4 groupes · 12 séances (07/09 → 02/10). Cliquez une ligne pour ouvrir la fiche.</div>
+ <select onchange="gf=+this.value;render()"><option value="-1">Tous les groupes</option>${G.map((q,i)=>`<option value="${i}" ${gf==i?'selected':''}>${q.n}</option>`).join('')}</select>
+ <div class="card tw" style="margin-top:12px"><table><tr><th>Apprenant</th><th>Groupe</th><th>Présences (12)</th><th>Taux</th><th>Statut</th><th>Motif</th><th>Canal</th></tr>${L.map(s=>{const hh=s.h.replace(/-/g,'');return `<tr class="cl" onclick="cur=${s.id};V='fiche';render()"><td>${s.n}</td><td>${G[s.g].n}</td><td class="mono">${s.h.replace(/P/g,'🟢').replace(/A/g,'🔴').replace(/-/g,'⚪')}</td><td>${pct((hh.match(/P/g)||[]).length,hh.length)} %</td><td>${st(s)}</td><td>${s.m||'—'}</td><td>${s.cp}</td></tr>`}).join('')}</table></div>`}
+function kpi(){const bar=(v,c)=>`<div class="bar"><i style="width:${Math.min(v,100)}%;background:${c}"></i></div>`,cl=(v,o)=>v>=o?'var(--g)':v>=o-10?'var(--o)':'var(--r)';
+ const sv=pct(SE.filter(e=>e.ok).length,SE.length),tot=Object.values(B).reduce((a,b)=>a+b.n,0),rr=pct(backs,tot),wk=[0,1,2,3].map(w=>{const x=SE.filter(e=>Math.floor(e.i/3)==w);return pct(x.filter(e=>e.ok).length,x.length)}),
+ lt=c=>Math.round(270/Math.max(c,.01)-250-cost),mc={};S.forEach(s=>{if(s.m)mc[s.m]=(mc[s.m]||0)+1});
+ const hb=(n,v,c,s='%')=>`<div class="hb"><span>${n}</span>${bar(v,c)}${v}${s}</div>`;
+ return `<h2>Pilotage de la rétention</h2><div class="mu">Simulation du 07/09 au 02/10/2026 · les 3 KPIs du rapport (saisie, réengagement, LTV)</div>
+ <div class="kpis"><div class="card"><div class="mu">1 · TAUX DE SAISIE RAPIDE</div><b style="color:${cl(sv,95)}">${sv} %</b><div class="mu">appels validés &lt; 24 h · objectif 95 %<br><i>Limite : mesure un processus, pas la relation.</i></div></div>
+ <div class="card"><div class="mu">2 · RÉENGAGEMENT POST-CONTACT</div><b style="color:${cl(rr,60)}">${rr} %</b><div class="mu">${backs} retours / ${tot} élèves contactés · objectif 60 %<br><i>Limite : rechute de ${pct(relap,backs)} % des revenus sous 2 séances.</i></div></div>
+ <div class="card"><div class="mu">3 · VALEUR VIE CLIENT (LTV)</div><b style="color:var(--g)">${lt(lost/N).toLocaleString('fr')} MAD</b><div class="mu">avec système · sans système : ${lt((lost+saved)/N).toLocaleString('fr')} MAD<br>CA sauvé estimé : ${(saved*900).toLocaleString('fr')} MAD (${saved} élèves)</div></div></div>
+ <div class="kpis"><div class="card"><b style="font-size:16px">Saisie rapide par semaine</b>${wk.map((v,i)=>hb('Semaine '+(i+1),v,cl(v,95))).join('')}</div>
+ <div class="card"><b style="font-size:16px">Réengagement par canal</b>${[['WhatsApp (J+0)',C.wa],['Appel (J+2)',C.tel]].map(([n,x])=>hb(n,pct(x.r,x.n),'var(--g)')).join('')}</div>
+ <div class="card"><b style="font-size:16px">Motifs d'absence (appels)</b>${MO.map(n=>hb(n.slice(0,12),mc[n]||0,'var(--o)','')).join('')}</div></div>
+ <div class="card tw" style="margin-top:14px"><b>Segmentation : groupe prioritaire = ${prio.n}</b><table><tr><th>Groupe</th><th>Professeur</th><th>Présence</th><th>Saisie &lt; 24 h</th><th>Abandons</th><th>Réengagés</th></tr>${grp.map(g=>`<tr class="${g==prio?'hi':''}"><td>${g.n}</td><td>${g.p}</td><td>${g.pres} %</td><td style="color:${cl(g.sv,95)}">${g.sv} %</td><td>${g.lost}</td><td>${g.back}</td></tr>`).join('')}</table></div>
+ <p class="mu">LTV = 270 MAD de marge mensuelle ÷ churn mensuel − coût d'acquisition (250 MAD) − coût des relances (0,5 MAD WhatsApp, 15 MAD appel).</p>`}
+function perf(){const bar=(v,c)=>`<div class="bar"><i style="width:${Math.min(v,100)}%;background:${c}"></i></div>`,
+ rows=G.map((q,g)=>{const e=S.filter(x=>x.g==g),hh=e.map(z=>z.h).join(''),a=(hh.match(/A/g)||[]).length,p=(hh.match(/P/g)||[]).length,ab=pct(a,a+p),lo=pct(e.filter(z=>z.out).length,e.length),
+ mc={};e.forEach(z=>{if(z.m)mc[z.m]=(mc[z.m]||0)+1});const ins=mc['Insatisfaction']||0,ti=pct(ins,e.length),sc=Math.round(100-(ab+lo+ti)/2);
+ return{q,g,e,ab,lo,mc,ins,ti,dif:mc['Niveau trop difficile']||0,sc}}).sort((x,y)=>y.sc-x.sc),cl=v=>v>=75?'var(--g)':v>=60?'var(--o)':'var(--r)';
+ return `<h2>Performance des professeurs</h2><div class="mu">Fondée sur les absences, les abandons et les motifs d'insatisfaction relevés lors des appels · simulation 07/09 → 02/10</div>
+ <div class="kpis">${rows.map((r,i)=>`<div class="card"><div class="mu">#${i+1} · ${r.q.n}</div><h3 style="margin:2px 0">${r.q.p}</h3><b style="color:${cl(r.sc)}">${r.sc}<span class="mu" style="font-size:16px"> / 100</span></b>
+ <div class="hb"><span>Absences</span>${bar(r.ab,'var(--o)')}${r.ab}%</div><div class="hb"><span>Abandons</span>${bar(r.lo,'var(--r)')}${r.lo}%</div><div class="hb"><span>Insatisfaction</span>${bar(r.ti,'var(--r)')}${r.ti}%</div>
+ <div class="mu" style="margin-top:8px"><b>Motifs relevés :</b> ${MO.map(m=>m.split(' ')[0]+' '+(r.mc[m]||0)).join(' · ')}</div>
+ <div style="margin-top:8px;font-size:14px">${r.ins>=2?'⚠ Insatisfaction élevée : entretien pédagogique conseillé.':r.dif>=2?'⚠ Niveau jugé trop difficile : revoir la progression.':r.ab>=15?'⚠ Absences élevées : surveiller le groupe.':'✓ Situation saine.'}</div>
+ ${r.e.filter(z=>z.m=='Insatisfaction').map(z=>`<a href="#" style="font-size:13px;display:block;color:var(--r)" onclick="cur=${z.id};V='fiche';render();return false">→ ${z.n} (insatisfait)</a>`).join('')}</div>`).join('')}</div>
+ <p class="mu">Score = 100 − (taux d'absence + taux d'abandon + taux d'insatisfaction) ÷ 2. Taux d'insatisfaction = élèves dont le motif d'absence ou d'abandon est « Insatisfaction » ÷ élèves du groupe. Seuils : vert ≥ 75, orange ≥ 60, rouge sinon.<br><i>Limite : groupes de 12 élèves, donc un seul cas déplace fortement le score ; le motif est déclaratif et n'établit pas à lui seul la responsabilité du professeur.</i></p>`}
+function wa(id){modal={t:'wa',id};render()}function call(id){modal={t:'call',id};render()}
+function arbit(id,v){const s=S[id];s.arb=v;s.log.push({i:12,t:'arb',txt:'Arbitrage (cas critique) : '+v});toast('Décision enregistrée : '+v);render()}
+function mod(){if(!modal)return'';const s=S[modal.id];
+ if(modal.t=='wa')return `<div class="modal"><div class="card"><h3>Scénario WhatsApp · ${s.n}</h3><textarea rows="6">Salut ${s.n.split(' ')[0]}, tu nous as manqué aujourd'hui ! Voici le résumé du cours et les supports : ${G[s.g].n}. On t'attend à la prochaine séance 😊</textarea>
+ <div class="row"><button class="btn" onclick="modal=null;render()">Annuler</button><button class="btn" style="background:var(--g);color:#fff" onclick="sendWA(${s.id})">Envoyer</button></div></div></div>`;
+ return `<div class="modal"><div class="card"><h3>Fiche d'appel · ${s.n}</h3><b style="font-size:22px">📞 ${s.ph}</b><p class="mu">Script : écoute active, obstacle (niveau, horaire), solution (changement de groupe, rattrapage).</p>
+ <select id="r"><option>Joint : promesse de retour</option><option>Joint : risque d'abandon</option><option>Non joint : rappel prévu</option></select><select id="mo">${MO.map(x=>`<option>${x}</option>`).join('')}</select>
+ <div class="row"><button class="btn" onclick="modal=null;render()">Fermer</button><button class="btn" style="background:var(--r);color:#fff" onclick="saveCall(${s.id})">Enregistrer</button></div></div></div>`}
+function sendWA(id){const s=S[id];s.log.push({i:12,t:'wa',txt:'WhatsApp envoyé · résumé du cours + invitation'});s.c=1;s.via=s.via&&s.via!='WhatsApp'?'Les deux':'WhatsApp';modal=null;toast('Message envoyé, trace ajoutée à la fiche');render()}
+function saveCall(id){const s=S[id],r=document.getElementById('r').value,m=document.getElementById('mo').value;s.m=m;s.log.push({i:12,t:'tel',txt:'Appel : '+r+' · motif : '+m});s.c=1;s.via=s.via&&s.via!='Appel'?'Les deux':'Appel';modal=null;toast('Compte rendu enregistré');render()}
+function render(){document.getElementById('nav').innerHTML=[['prof','👩‍🏫 Professeur'],['admin','🔔 Alertes'],['fiche','👤 Fiche 360°'],['data','🗂 Données'],['perf','🏅 Profs'],['kpi','📊 Direction']].map(([k,l])=>`<button class="${V==k?'on':''}" onclick="V='${k}';render()">${l}</button>`).join('');
+ document.getElementById('app').innerHTML=({prof,admin,fiche,data,perf,kpi})[V]()+mod();bind()}
+function bind(){document.querySelectorAll('.st').forEach(e=>{let x0=0;e.ontouchstart=t=>x0=t.touches[0].clientX;e.ontouchend=t=>{const d=t.changedTouches[0].clientX-x0;if(Math.abs(d)>70)mark(+e.dataset.id,d>0?'P':'A')}})}
+setInterval(()=>{if(V=='prof'&&!validated&&left>0&&!modal){left--;render()}},1000);
+render();
+</script></body></html>

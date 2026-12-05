@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 190 797 640" width="800" height="642" role="img" aria-labelledby="title">
+  <title id="title">LCS — Les Créateurs Sociaux</title>
+  <g id="lcs-official-logo">
+    <path fill="#1CAEBD" d="M 278.0 376.0 L 400.0 296.4 L 400.0 639.6 L 278.0 560.0 Z"/>
+    <path fill="#0B0B0B" d="M 278.0 376.0 L 318.0 349.9 L 318.0 536.1 L 400.0 589.6 L 400.0 639.6 L 278.0 560.0 Z"/>
+    <path fill="#1CAEBD" d="M 433.0 274.8 L 518.5 219.0 L 597.0 270.2 L 597.0 665.8 L 518.5 717.0 L 433.0 661.2 Z"/>
+    <path fill="#0B0B0B" d="M 433.0 274.8 L 518.5 219.0 L 597.0 270.2 L 597.0 320.2 L 518.5 269.0 L 472.0 299.4 L 472.0 636.6 L 518.5 667.0 L 597.0 615.8 L 597.0 665.8 L 518.5 717.0 L 433.0 661.2 Z"/>
+    <path fill="#1CAEBD" d="M 629.0 291.1 L 759.0 376.0 L 759.0 560.0 L 629.0 644.9 Z"/>
+    <path fill="#0B0B0B" d="M 629.0 291.1 L 759.0 376.0 L 759.0 425.0 L 668.0 365.6 L 668.0 447.0 L 759.0 447.0 L 759.0 488.0 L 629.0 488.0 Z"/>
+    <path fill="#0B0B0B" d="M 629.0 522.0 L 668.0 522.0 L 668.0 569.4 L 759.0 510.0 L 759.0 560.0 L 629.0 644.9 Z"/>
+    <text x="518.5" y="792" font-family="'Arial', 'Segoe UI', sans-serif" font-size="44" font-weight="800" text-anchor="middle" letter-spacing="1.0"><tspan fill="#1CAEBD">L</tspan><tspan fill="#0B0B0B">ES </tspan><tspan fill="#1CAEBD">C</tspan><tspan fill="#0B0B0B">RÉATEURS </tspan><tspan fill="#1CAEBD">S</tspan><tspan fill="#0B0B0B">OCIAUX</tspan></text>
+  </g>
+</svg>

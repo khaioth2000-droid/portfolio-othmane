@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">KH Dreamland — Concept B</title>
+  <path fill="#141414" d="M 80 201.14 A 96 96 0 1 1 176 201.14 L 168 187.28 A 80 80 0 1 0 88 187.28 Z"/>
+  <path fill="#141414" fill-rule="evenodd" d="M 128 190 L 150 212 L 128 234 L 106 212 Z M 128 203 L 119 212 L 128 221 L 137 212 Z"/>
+  <path fill="#141414" d="M 128 45 Q 131.89 56.11 143 60 Q 131.89 63.89 128 75 Q 124.11 63.89 113 60 Q 124.11 56.11 128 45 Z"/>
+  <path fill="#141414" d="M 74 80 L 89 80 L 89 109.78 L 106.2 80 L 122.94 80 L 101 118 L 122.94 156 L 106.2 156 L 89 126.22 L 89 156 L 74 156 Z"/>
+  <path fill="#141414" d="M 134 80 L 149 80 L 149 111.5 L 167 111.5 L 167 80 L 182 80 L 182 156 L 167 156 L 167 124.5 L 149 124.5 L 149 156 L 134 156 Z"/>
+</svg>
