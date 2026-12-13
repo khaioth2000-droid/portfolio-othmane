@@ -134,8 +134,8 @@ a {
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
 }
 
@@ -268,6 +268,19 @@ a {
   line-height: 0.98;
   letter-spacing: -0.04em;
   color: var(--ink-primary);
+}
+
+.hero-title--monumental {
+  font-size: clamp(3.2rem, 6.8vw, 5.75rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.28em;
+}
+
+.hero-title--monumental .portrait-token {
+  margin: 0;
 }
 
 .portrait-token {
@@ -1041,6 +1054,22 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
+}
+
+.skills-columns--top {
+  margin-top: 0;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.tools-subhead {
+  margin-top: 2.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
 }
 
 .skill-col h3 {
