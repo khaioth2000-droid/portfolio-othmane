@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="swiss">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aperçu des 4 styles créatifs | Portfolio Othmane Khayyi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F2F2F0;
+      --surface-alt: #0B0D12;
+      --ink: #0B0D12;
+      --muted: #474B57;
+      --accent: #D6281E;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #E02F24;
+      --border: #0B0D12;
+      --border-soft: rgba(11, 13, 18, 0.16);
+      --radius-card: 0px;
+      --radius-pill: 0px;
+      --radius-avatar: 0px;
+      --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --hero-shadow: 10px 10px 0 #D6281E;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="swiss"] {
+      --bg: #FFFFFF;
+      --surface: #F3F3F1;
+      --surface-alt: #0B0D12;
+      --ink: #0B0D12;
+      --muted: #454954;
+      --accent: #D6281E;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #E02F24;
+      --border: #0B0D12;
+      --border-soft: rgba(11, 13, 18, 0.22);
+      --radius-card: 0px;
+      --radius-pill: 0px;
+      --radius-avatar: 0px;
+      --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
+      --hero-shadow: 10px 10px 0 #D6281E;
+    }
+
+    html[data-theme="cinema"] {
+      --bg: #090B10;
+      --surface: #121622;
+      --surface-alt: #181E2F;
+      --ink: #F4F6FA;
+      --muted: #A6B0C6;
+      --accent: #F5A623;
+      --accent-ink: #090B10;
+      --accent-soft: #F5A623;
+      --border: rgba(245, 166, 35, 0.38);
+      --border-soft: rgba(255, 255, 255, 0.14);
+      --radius-card: 14px;
+      --radius-pill: 999px;
+      --radius-avatar: 999px;
+      --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+      --hero-shadow: 0 0 48px rgba(245, 166, 35, 0.34);
+    }
+
+    html[data-theme="editorial"] {
+      --bg: #F6F3EC;
+      --surface: #EDE8DC;
+      --surface-alt: #11382C;
+      --ink: #11382C;
+      --muted: #3E5B50;
+      --accent: #1E4ED8;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #B4532A;
+      --border: rgba(17, 56, 44, 0.26);
+      --border-soft: rgba(17, 56, 44, 0.18);
+      --radius-card: 4px;
+      --radius-pill: 4px;
+      --radius-avatar: 4px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --hero-shadow: 8px 8px 0 #B4532A;
+    }
+
+    html[data-theme="poptech"] {
+      --bg: #ECEFF4;
+      --surface: #FFFFFF;
+      --surface-alt: #101828;
+      --ink: #101828;
+      --muted: #475467;
+      --accent: #2563EB;
+      --accent-ink: #FFFFFF;
+      --accent-soft: #059669;
+      --border: rgba(16, 24, 40, 0.12);
+      --border-soft: rgba(16, 24, 40, 0.12);
+      --radius-card: 22px;
+      --radius-pill: 999px;
+      --radius-avatar: 24px;
+      --font-display: 'Archivo Black', 'Plus Jakarta Sans', sans-serif;
+      --hero-shadow: 0 22px 46px rgba(37, 99, 235, 0.22);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      line-height: 1.58;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      transition: background-color 220ms var(--ease), color 220ms var(--ease);
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    a {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Fixed Studio Style Switcher Bar */
+    .switcher-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background-color: rgba(10, 14, 23, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F4F6FA;
+      padding-block: 0.65rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-inline: clamp(1rem, 3.2vw, 2.25rem);
+    }
+
+    .switcher-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .switcher-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .back-link {
+      color: #93C5FD;
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .switcher-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .style-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: transparent;
+      color: #E2E8F0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .style-btn:hover {
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    .style-btn.is-active {
+      background-color: #FFFFFF;
+      color: #090B10;
+      border-color: #FFFFFF;
+    }
+
+    /* Site Header Preview */
+    .preview-header {
+      padding-block: 1.15rem;
+      border-bottom: 1px solid var(--border-soft);
+      background-color: var(--bg);
+    }
+
+    html[data-theme="poptech"] .preview-header {
+      padding-block: 0.9rem;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .preview-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .preview-nav a {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .preview-nav a:hover {
+      color: var(--ink);
+    }
+
+    .nav-pill {
+      padding: 0.48rem 1rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent);
+      color: var(--accent-ink) !important;
+    }
+
+    /* Hero Preview */
+    .preview-hero {
+      padding-block: clamp(2.5rem, 5vh, 4rem) clamp(2.25rem, 4.5vh, 3.5rem);
+      border-bottom: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    html[data-theme="cinema"] .preview-hero {
+      background: radial-gradient(58% 60% at 50% 10%, rgba(245, 166, 35, 0.14) 0%, rgba(9, 11, 16, 0) 72%);
+    }
+
+    html[data-theme="editorial"] .preview-hero {
+      background-image: radial-gradient(rgba(17, 56, 44, 0.045) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    html[data-theme="poptech"] .preview-hero {
+      background: radial-gradient(60% 55% at 80% 0%, rgba(37, 99, 235, 0.1) 0%, rgba(236, 239, 244, 0) 70%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7.2vw, 6rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    html[data-theme="swiss"] .hero-title {
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      font-size: clamp(2.4rem, 4.8vw, 4.1rem);
+    }
+
+    html[data-theme="editorial"] .hero-title {
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-sub {
+      margin: 1.15rem 0 0;
+      max-width: 50ch;
+      color: var(--muted);
+    }
+
+    .hero-meta-line {
+      margin: 0.85rem 0 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent-soft);
+    }
+
+    .hero-cta-row {
+      margin-top: 1.45rem;
+    }
+
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.85rem 1.65rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid var(--accent);
+      transition: transform 180ms var(--ease);
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px);
+    }
+
+    .portrait-stage {
+      display: flex;
+      justify-content: center;
+    }
+
+    .portrait-frame {
+      width: min(320px, 100%);
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-avatar);
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: var(--hero-shadow);
+      background-color: var(--surface);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    /* 3 Signature Highlights Row */
+    .stage-strip {
+      margin-top: 2.25rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .mini-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    html[data-theme="swiss"] .mini-card {
+      border-color: #0B0D12;
+    }
+
+    .mini-card-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    .mini-card-body {
+      padding: 0.9rem 1rem 1rem;
+    }
+
+    .mini-card-k {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    html[data-theme="cinema"] .mini-card-k {
+      color: #F5A623;
+    }
+
+    .mini-card-t {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    /* Content Sections */
+    .preview-section {
+      padding-block: clamp(2.75rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .preview-section--alt {
+      background-color: var(--surface);
+    }
+
+    .sec-head {
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    html[data-theme="editorial"] h2 {
+      font-weight: 600;
+    }
+
+    .sec-note {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* Parcours Ledger */
+    .ledger {
+      border-top: 1.5px solid var(--border-soft);
+    }
+
+    html[data-theme="swiss"] .ledger {
+      border-top-color: #0B0D12;
+    }
+
+    .ledger-item {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.75rem 2rem;
+      padding-block: 1.15rem;
+      border-bottom: 1px solid var(--border-soft);
+      align-items: baseline;
+    }
+
+    .ledger-date {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+
+    .ledger-place {
+      margin: 0.2rem 0 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .ledger-desc {
+      margin: 0;
+      font-size: 1.0625rem;
+      color: var(--muted);
+    }
+
+    /* Competences & Tools */
+    .tools-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-box {
+      padding: 1.15rem;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      background-color: var(--bg);
+    }
+
+    html[data-theme="swiss"] .tool-box {
+      border-color: #0B0D12;
+    }
+
+    .tool-box-cat {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .tool-box h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+
+    .tool-box p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* Video Shelf Sample */
+    .video-sample {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .v-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background-color: var(--surface);
+    }
+
+    html[data-theme="swiss"] .v-card {
+      border-color: #0B0D12;
+    }
+
+    .v-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .v-card-body {
+      padding: 0.9rem 1rem 1.1rem;
+    }
+
+    .v-card-meta {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .v-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .preview-nav {
+        display: none;
+      }
+
+      .hero-grid,
+      .stage-strip,
+      .ledger-item,
+      .tools-row,
+      .video-sample {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-stage {
+        justify-content: flex-start;
+      }
+
+      .portrait-frame {
+        width: 220px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="switcher-bar" role="region" aria-label="Sélecteur de style créatif">
+    <div class="container switcher-inner">
+      <div class="switcher-left">
+        <a href="index.html" class="back-link">Revenir au site actuel</a>
+        <span id="activeStyleDesc">Style 1 : Affiche Suisse &amp; Agence de Pub</span>
+      </div>
+      <div class="switcher-tabs" role="tablist" aria-label="Choisir un des 4 styles">
+        <button type="button" role="tab" class="style-btn is-active" aria-selected="true" data-style="swiss">1. Affiche Suisse</button>
+        <button type="button" role="tab" class="style-btn" aria-selected="false" data-style="cinema">2. Studio Cinéma</button>
+        <button type="button" role="tab" class="style-btn" aria-selected="false" data-style="editorial">3. Magazine &amp; Riso</button>
+        <button type="button" role="tab" class="style-btn" aria-selected="false" data-style="poptech">4. Labo Pop-Tech</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="preview-header">
+    <div class="container header-inner">
+      <a href="#preview-top" class="brand-lockup">
+        <span class="brand-logo" id="styleLogoSlot"></span>
+        <span class="brand-name">Othmane Khayyi</span>
+      </a>
+      <nav class="preview-nav" aria-label="Navigation aperçu">
+        <a href="#preview-parcours">Parcours</a>
+        <a href="#preview-competences">Compétences</a>
+        <a href="#preview-videos">Vidéos</a>
+        <a href="#preview-top" class="nav-pill">Contact PFE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="preview-hero" id="preview-top">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">Portfolio</h1>
+            <p class="hero-sub">
+              Othmane Khayyi, Master Marketing à Fès. Identité de marque, vidéo courte et analyse chiffrée pour un stage PFE dès janvier 2027.
+            </p>
+            <p class="hero-meta-line" id="styleAudienceNote">
+              Idéal pour agences de publicité, studios créatifs et postes Brand Content.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#preview-parcours" class="btn-main">Découvrir mon parcours</a>
+            </div>
+          </div>
+
+          <div class="portrait-stage">
+            <div class="portrait-frame">
+              <img src="assets/othmane-portrait.png" alt="Portrait studio d'Othmane Khayyi" width="600" height="600" />
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-strip">
+          <article class="mini-card">
+            <img src="assets/drive/lcs-reel1-aftermovie.jpg" alt="Aftermovie LCS Intégration 2026" class="mini-card-img" />
+            <div class="mini-card-body">
+              <span class="mini-card-k">Showreel vidéo</span>
+              <h3 class="mini-card-t">Huit films et reels sur Drive</h3>
+            </div>
+          </article>
+
+          <article class="mini-card">
+            <img src="assets/kh-dreamland-editorial.png" alt="Attrape-rêves artisanal KH Dreamland" class="mini-card-img" />
+            <div class="mini-card-body">
+              <span class="mini-card-k">Compte @kh_dreamland</span>
+              <h3 class="mini-card-t">KH Dreamland : artisanat et identité</h3>
+            </div>
+          </article>
+
+          <article class="mini-card">
+            <img src="assets/dar-flow-3d-preview.jpg" alt="Maquette 3D DAR FLOW" class="mini-card-img" />
+            <div class="mini-card-body">
+              <span class="mini-card-k">Prototypes et terrain</span>
+              <h3 class="mini-card-t">Maquette 3D DAR FLOW et CRM</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section preview-section--alt" id="preview-parcours">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Parcours et formation</h2>
+          <p class="sec-note">Ordre 1 sur la page : expériences terrain et diplômes</p>
+        </div>
+        <div class="ledger">
+          <div class="ledger-item">
+            <div class="ledger-date">Depuis début 2026</div>
+            <div>
+              <h3 class="ledger-title">Responsable Communication et Création médiatique</h3>
+              <p class="ledger-place">Club Les Créateurs Sociaux (LCS), USMBA Fès</p>
+            </div>
+            <p class="ledger-desc">Réseaux sociaux, visuels Canva, montage vidéo CapCut et formations à l'art du pitch.</p>
+          </div>
+          <div class="ledger-item">
+            <div class="ledger-date">2025 à 2027</div>
+            <div>
+              <h3 class="ledger-title">Master Marketing, Business et Administration</h3>
+              <p class="ledger-place">FSJES, Fès</p>
+            </div>
+            <p class="ledger-desc">Stratégie marketing, études quantitatives, marketing digital, CRM et audits.</p>
+          </div>
+          <div class="ledger-item">
+            <div class="ledger-date">2024</div>
+            <div>
+              <h3 class="ledger-title">Enquêteur principal (RGPH)</h3>
+              <p class="ledger-place">Haut Commissariat au Plan (HCP), Maroc</p>
+            </div>
+            <p class="ledger-desc">Collecte de données terrain et contrôle de fiabilité auprès des répondants.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section" id="preview-competences">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Compétences et outils</h2>
+          <p class="sec-note">Ordre 2 sur la page : création, data et pilotage</p>
+        </div>
+        <div class="tools-row">
+          <article class="tool-box">
+            <span class="tool-box-cat">Vidéo courte</span>
+            <h3>CapCut</h3>
+            <p>Montage Reels et TikTok, rythme rapide, sous-titres stylisés et habillage sonore.</p>
+          </article>
+          <article class="tool-box">
+            <span class="tool-box-cat">Design social</span>
+            <h3>Canva</h3>
+            <p>Carrousels LinkedIn, affiches événementielles et templates de marque.</p>
+          </article>
+          <article class="tool-box">
+            <span class="tool-box-cat">Analyse chiffrée</span>
+            <h3>Excel, SPSS &amp; SmartPLS</h3>
+            <p>Suivi des ventes, études quantitatives et modélisation marketing.</p>
+          </article>
+          <article class="tool-box">
+            <span class="tool-box-cat">Productivité &amp; CRM</span>
+            <h3>Notion &amp; IA générative</h3>
+            <p>Calendriers éditoriaux, scripts vidéo et automatisation e-mail.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-section preview-section--alt" id="preview-videos">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Showreel et productions vidéo</h2>
+          <p class="sec-note">Ordre 3 sur la page : réalisations Google Drive</p>
+        </div>
+        <div class="video-sample">
+          <article class="v-card">
+            <img src="assets/drive/dar-argana-email.jpg" alt="Dar Argana Casablanca" />
+            <div class="v-card-body">
+              <span class="v-card-meta">Film 16:9 · E-commerce</span>
+              <h3>Dar Argana Casablanca : Stratégie E-mail</h3>
+            </div>
+          </article>
+          <article class="v-card">
+            <img src="assets/drive/kenach-magic-spot.jpg" alt="Spot Kenach Magic" />
+            <div class="v-card-body">
+              <span class="v-card-meta">Publicité 16:9 · Script</span>
+              <h3>Kenach Magic : De la friction à l'action</h3>
+            </div>
+          </article>
+          <article class="v-card">
+            <img src="assets/drive/tiktok-alqannas.jpg" alt="POV 2008 Al-Qannas" />
+            <div class="v-card-body">
+              <span class="v-card-meta">TikTok 9:16 · Nostalgie</span>
+              <h3>POV 2008 : Capsule Al-Qannas</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const THEMES = {
+        swiss: {
+          label: "Style 1 : Affiche Suisse & Agence de Pub",
+          note: "Idéal pour agences de publicité, studios créatifs et postes Brand Content.",
+          logo: `<svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" fill="#0B0D12"/>
+            <rect x="44" y="0" width="20" height="20" fill="#D6281E"/>
+            <path fill="#FFFFFF" fill-rule="evenodd" d="M20 20A12 12 0 1 1 19.99 20ZM20 26.2A5.8 5.8 0 1 0 20.01 26.2Z"/>
+            <path fill="#FFFFFF" d="M36 20H41.5V44H36ZM41.5 31.5L52 44H45.2L39.2 35Z"/>
+            <path fill="#D6281E" d="M39.5 31.5L45.5 20H52L42.5 33Z"/>
+          </svg>`
+        },
+        cinema: {
+          label: "Style 2 : Studio Cinéma & Réalisateur",
+          note: "Idéal pour mettre en avant tes montages CapCut, Reels LCS et sens du rythme.",
+          logo: `<svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#121622" stroke="#F5A623" stroke-width="2"/>
+            <circle cx="21" cy="32" r="11" fill="none" stroke="#F4F6FA" stroke-width="4.5"/>
+            <path fill="#F4F6FA" d="M37 20H42V44H37ZM42 31L52 44H46L40 34Z"/>
+            <path fill="#F5A623" d="M40 31.5L46 20H52L43 33Z"/>
+          </svg>`
+        },
+        editorial: {
+          label: "Style 3 : Magazine d'Art & Risographie",
+          note: "Idéal pour marques lifestyle, déco, cosmétique et storytelling d'atelier.",
+          logo: `<svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="8" fill="#11382C"/>
+            <rect x="4" y="4" width="56" height="56" rx="5" fill="none" stroke="#F6F3EC" stroke-opacity="0.35" stroke-width="1.5"/>
+            <circle cx="21" cy="32" r="10.5" fill="none" stroke="#F6F3EC" stroke-width="4"/>
+            <path fill="#F6F3EC" d="M37 20H42V44H37ZM42 31.5L52 44H46L40 34.5Z"/>
+            <path fill="#B4532A" d="M40 31.5L46 20H52L43 33Z"/>
+          </svg>`
+        },
+        poptech: {
+          label: "Style 4 : Labo Pop-Tech & Startup",
+          note: "Idéal pour startups Tech / EdTech, Growth Marketing et gestion de projets.",
+          logo: `<svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="18" fill="#2563EB"/>
+            <path fill="#FFFFFF" fill-rule="evenodd" d="M21 20A12 12 0 1 1 20.99 20ZM21 26A6 6 0 1 0 21.01 26Z"/>
+            <path fill="#FFFFFF" d="M37 20H42.5V44H37ZM42.5 31L53 44H46.5L40.5 34.5Z"/>
+            <path fill="#34D399" d="M40.5 31.5L46.5 20H53L43.5 33Z"/>
+          </svg>`
+        }
+      };
+
+      const root = document.documentElement;
+      const logoSlot = document.getElementById("styleLogoSlot");
+      const activeDesc = document.getElementById("activeStyleDesc");
+      const audienceNote = document.getElementById("styleAudienceNote");
+      const buttons = document.querySelectorAll("[data-style]");
+
+      function applyStyle(key) {
+        const cfg = THEMES[key] || THEMES.swiss;
+        root.setAttribute("data-theme", key);
+        if (logoSlot) logoSlot.innerHTML = cfg.logo;
+        if (activeDesc) activeDesc.textContent = cfg.label;
+        if (audienceNote) audienceNote.textContent = cfg.note;
+        buttons.forEach((b) => {
+          const active = b.getAttribute("data-style") === key;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => applyStyle(btn.getAttribute("data-style")));
+      });
+
+      document.addEventListener("keydown", (ev) => {
+        const map = { "1": "swiss", "2": "cinema", "3": "editorial", "4": "poptech" };
+        if (map[ev.key]) applyStyle(map[ev.key]);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initial = params.get("theme");
+      applyStyle(THEMES[initial] ? initial : "swiss");
+    })();
+  </script>
+</body>
+</html>
