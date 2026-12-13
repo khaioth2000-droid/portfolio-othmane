@@ -116,7 +116,7 @@ window.PORTFOLIO_DATA = {
       role: "Montage vidéo court et Reels",
       name: "CapCut",
       usage: "Découpage dynamique, sous-titrage stylisé automatique, habillage sonore et rythme vertical pour Reels, TikTok et aftermovies.",
-      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0A1633"/><path d="M11 14l14 6-14 6V14zm14 0l4 2v8l-4 2V14z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 11l14 18M27 11L13 29" stroke="#22C3D6" stroke-width="2" stroke-linecap="round"/></svg>`
+      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="0" fill="#0B0D12"/><path d="M11 14l14 6-14 6V14zm14 0l4 2v8l-4 2V14z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 11l14 18M27 11L13 29" stroke="#D6281E" stroke-width="2.2" stroke-linecap="square"/></svg>`
     },
     {
       id: "canva",
@@ -124,7 +124,7 @@ window.PORTFOLIO_DATA = {
       role: "Design social et carrousels B2B",
       name: "Canva",
       usage: "Carrousels PDF LinkedIn, affiches événementielles, templates de marque et supports de pitch cohérents avec la charte graphique.",
-      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1648D6"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="2.4"/><path d="M24.5 16.5a5.5 5.5 0 1 0 0 7" fill="none" stroke="#22C3D6" stroke-width="2.6" stroke-linecap="round"/></svg>`
+      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="0" fill="#D6281E"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="2.4"/><path d="M24.5 16.5a5.5 5.5 0 1 0 0 7" fill="none" stroke="#0B0D12" stroke-width="2.6" stroke-linecap="square"/></svg>`
     },
     {
       id: "hyperframes",
@@ -132,7 +132,7 @@ window.PORTFOLIO_DATA = {
       role: "Motion design et vidéos HTML",
       name: "HyperFrames & Motion",
       usage: "Typographie cinétique, animations vectorielles d'identité et capsules vidéo déterministes rendues image par image.",
-      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0A1633"/><rect x="9" y="12" width="14" height="16" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M17 12h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H17" fill="none" stroke="#22C3D6" stroke-width="2.2" stroke-linecap="round"/></svg>`
+      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="0" fill="#0B0D12"/><rect x="9" y="12" width="14" height="16" rx="0" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M17 12h12v16H17" fill="none" stroke="#D6281E" stroke-width="2.2" stroke-linecap="square"/></svg>`
     },
     {
       id: "excel",
@@ -140,7 +140,7 @@ window.PORTFOLIO_DATA = {
       role: "Suivi commercial et KPI",
       name: "Microsoft Excel",
       usage: "Suivi quotidien des ventes et des stocks (Carrefour), prévisions de demande, tableaux croisés et reportings de performance.",
-      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0E34A8"/><path d="M12 13h16v14H12z" fill="none" stroke="#FFFFFF" stroke-width="2.1"/><path d="M12 18h16M12 22.5h16M19 13v14" stroke="#22C3D6" stroke-width="1.9"/></svg>`
+      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="0" fill="#F3F3F1" stroke="#0B0D12" stroke-width="2"/><path d="M11 12h18v16H11z" fill="none" stroke="#0B0D12" stroke-width="2.1"/><path d="M11 17.5h18M11 22.5h18M19 12v16" stroke="#D6281E" stroke-width="2"/></svg>`
     },
     {
       id: "spss-smartpls",
@@ -148,7 +148,7 @@ window.PORTFOLIO_DATA = {
       role: "Études quantitatives et modèles",
       name: "SPSS & SmartPLS",
       usage: "Dépouillement d'enquêtes de terrain, tests de fiabilité et modélisation statistique de comportements clients en Master.",
-      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0A1633"/><path d="M11 26V19M17 26V14M23 26V17M29 26V11" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/><circle cx="29" cy="11" r="2.2" fill="#22C3D6"/></svg>`
+      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="0" fill="#0B0D12"/><path d="M11 28V19M17 28V14M23 28V17M29 28V11" stroke="#FFFFFF" stroke-width="3" stroke-linecap="square"/><rect x="27" y="9" width="4" height="4" fill="#D6281E"/></svg>`
     },
     {
       id: "project-notion",
@@ -156,7 +156,7 @@ window.PORTFOLIO_DATA = {
       role: "Calendriers éditoriaux et projets",
       name: "MS Project & Notion",
       usage: "Planification hebdomadaire des livrables marketing, rétroplanning événementiel LCS et coordination d'équipe à distance.",
-      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1648D6"/><path d="M11 14h10M15 20h14M13 26h11" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/><circle cx="26" cy="14" r="2.2" fill="#22C3D6"/></svg>`
+      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="0" fill="#D6281E"/><path d="M10 14h11M14 20h16M12 26h12" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="square"/><rect x="25" y="12" width="4" height="4" fill="#0B0D12"/></svg>`
     },
     {
       id: "crm-email",
@@ -164,7 +164,7 @@ window.PORTFOLIO_DATA = {
       role: "Automatisation et fidélisation",
       name: "Mailchimp, Brevo & HubSpot",
       usage: "Conception de scénarios automatisés, segmentation RFM, délivrabilité et tableaux de suivi anti-décrochage client.",
-      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0A1633"/><rect x="9" y="12" width="22" height="16" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M10.5 14l9.5 7 9.5-7" fill="none" stroke="#22C3D6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="0" fill="#0B0D12"/><rect x="9" y="12" width="22" height="16" rx="0" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><path d="M10 13l10 8 10-8" fill="none" stroke="#D6281E" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/></svg>`
     },
     {
       id: "ia-gen",
@@ -172,7 +172,7 @@ window.PORTFOLIO_DATA = {
       role: "Accélération créative et veille",
       name: "IA générative",
       usage: "Recherche d'angles éditoriaux, variantes d'accroches, structuration de scripts vidéo et synthèse de veille sectorielle.",
-      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0E34A8"/><path d="M20 9l2.6 8.4L31 20l-8.4 2.6L20 31l-2.6-8.4L9 20l8.4-2.6z" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round"/><circle cx="20" cy="20" r="2.2" fill="#22C3D6"/></svg>`
+      svg: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="0" fill="#F3F3F1" stroke="#0B0D12" stroke-width="2"/><path d="M20 9l2.6 8.4L31 20l-8.4 2.6L20 31l-2.6-8.4L9 20l8.4-2.6z" fill="#0B0D12"/><rect x="18" y="18" width="4" height="4" fill="#D6281E"/></svg>`
     }
   ],
 
