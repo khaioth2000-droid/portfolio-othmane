@@ -395,6 +395,11 @@ a {
   object-position: center 34%;
 }
 
+.stage-tile--data img {
+  object-fit: contain;
+  background-color: #FAFAF8;
+}
+
 .stage-caption {
   padding: 16px 18px 18px;
   display: flex;
@@ -1036,6 +1041,11 @@ a {
   height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+}
+
+.case-row--featured .case-media img {
+  object-fit: contain;
+  background-color: #FAFAF8;
 }
 
 .case-actions {
